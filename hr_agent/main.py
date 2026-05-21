@@ -83,3 +83,8 @@ async def handle_task(req: JsonRpcRequest):
 @app.get("/health")
 async def health():
     return {"status": "ok", "agent": "hr-agent"}
+
+# --- ルートエンドポイントを追加 ---
+@app.post("/")
+async def handle_root(req: JsonRpcRequest):
+    return await handle_task(req)
