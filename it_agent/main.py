@@ -69,13 +69,14 @@ async def handle_task(req: JsonRpcRequest):
         "jsonrpc": "2.0",
         "id": req_id,
         "result": {
-            "task": {
-                "id": task_id,
-                "status": {"state": "completed"},
-                "artifacts": [{
-                    "parts": [{"type": "text", "text": result}]
-                }]
-            }
+            "kind": "task",
+            "id": task_id,
+            "contextId": req_id,
+            "status": {"state": "completed"},
+            "artifacts": [{
+                "artifactId": str(uuid.uuid4()),
+                "parts": [{"kind": "text", "text": result}]
+            }]
         }
     }
 
