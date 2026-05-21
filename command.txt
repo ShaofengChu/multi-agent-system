@@ -1,0 +1,17 @@
+docker-compose up --build
+
+/docs
+
+docker-compose down
+
+
+{
+  "message": {
+    "role": "user",
+    "parts": [
+      {
+        "text": "请查一下有哪些可用的笔记本电脑？"
+      }
+    ]
+  }
+}
