@@ -17,7 +17,10 @@ services:
     build: 
       context: ./it_agent
     environment:
-      - GEMINI_API_KEY=AIzaSyDrztWYkrMh8IusoE3xfNeIq-7i18Fh3W0
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION:-2024-12-01-preview}
+      - AZURE_OPENAI_DEPLOYMENT_NAME=${AZURE_OPENAI_DEPLOYMENT_NAME:-gpt-5-mini}
       - MCP_SERVER_URL=http://mcp-server:8080/mcp
     ports:
       # Maps Windows port 8082 to container port 8080
@@ -31,7 +34,10 @@ services:
     build: 
       context: ./hr_agent
     environment:
-      - GEMINI_API_KEY=AIzaSyDrztWYkrMh8IusoE3xfNeIq-7i18Fh3W0
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION:-2024-12-01-preview}
+      - AZURE_OPENAI_DEPLOYMENT_NAME=${AZURE_OPENAI_DEPLOYMENT_NAME:-gpt-5-mini}
       - MCP_SERVER_URL=http://mcp-server:8080/mcp
     ports:
       # Maps Windows port 8081 to container port 8080
